@@ -25,9 +25,7 @@ jobs:
           dotnet-version: 11.0.101
       - name: Publish and package
         run: |
-          dotnet publish .\Parami.csproj --configuration Release \
-            --runtime win-x64 --self-contained true -p:PublishSingleFile=true \
-            -p:IncludeNativeLibrariesForSelfExtract=true --output .\dist
+          dotnet publish .\Parami.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true --output .\dist
           Copy-Item .\scripts\launch.bat .\dist\launch.bat
           Compress-Archive -Path .\dist\* -DestinationPath "Parami-$env:GITHUB_REF_NAME-win-x64.zip"
       - name: Attest release artifact
