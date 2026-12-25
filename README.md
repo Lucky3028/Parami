@@ -21,12 +21,12 @@ Copy-Item .\scripts\launch.bat .\bin\Release\net10.0-windows\win-x64\publish\lau
 ```text
 bin\Release\net10.0-windows\win-x64\publish\
   Parami.exe
-  launch.bat
+  launch.bat (ローカル開発用。Release ZIP には含まれません)
 ```
 
 ## 起動
 
-発行フォルダー内の `launch.bat` を実行します。EXE は `%LOCALAPPDATA%\Parami` にコピーされ、Windows 側のファイルシステムから起動します。`scripts\launch.bat` はビルド時に発行フォルダーへコピーされるテンプレートです。
+Windows から直接起動する場合は発行フォルダー内の `Parami.exe` を実行します。WSL 上の発行フォルダーから起動する場合は、発行フォルダーへコピーした `launch.bat` を実行してください。これは EXE を `%LOCALAPPDATA%\Parami` にコピーして Windows 側から起動する開発用スクリプトです。Release ZIP には含まれません。
 
 ## 使い方
 
@@ -69,7 +69,7 @@ JPEG、PNG、BMP、GIF、TIFF、WDP、JXR を対象にします。フォルダ�
 
 ## CI/CD
 
-GitHub Actions の CI は `main` への push と `main` 向け pull request で format/style 検査、Release ビルド、workflow のセキュリティ lint、Gitleaks による履歴を含む secret 検査を実行します。CD は `v` で始まるタグの push で CI を呼び出し、成功後に Windows x64 の発行物と `launch.bat` を含む ZIP を GitHub Release に公開して、SLSA build provenance を付与します。Release は immutable に設定済みで、公開後はタグや asset を変更・削除できません。
+GitHub Actions の CI は `main` への push と `main` 向け pull request で format/style 検査、Release ビルド、workflow のセキュリティ lint、Gitleaks による履歴を含む secret 検査を実行します。CD は `v` で始まるタグの push で CI を呼び出し、成功後に Windows x64 の発行物を含む ZIP を GitHub Release に公開して、SLSA build provenance を付与します。Release は immutable に設定済みで、公開後はタグや asset を変更・削除できません。
 
 ```sh
 gh attestation verify Parami-v1.2.3-win-x64.zip --repo Lucky3028/Parami
