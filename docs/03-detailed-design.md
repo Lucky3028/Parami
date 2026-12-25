@@ -6,8 +6,8 @@
 |---|---|
 | `App.xaml` | `StartupUri="MainWindow.xaml"` を指定する。 |
 | `App.xaml.cs` | `Application` の部分クラス。追加の起動処理は持たない。 |
-| `Parami.csproj` | `net10.0-windows`、WPF、Windows クロスターゲティングを有効化。出力アセンブリ名は `Parami`、製品名とタイトルは「ぱら見」。 |
-| `MainWindow.xaml` | MainWindow の UI。画像領域、上部自動表示バー、下部ステータス、操作イベントを定義。 |
+| `Parami.csproj` | `net10.0-windows`、WPF、Windows クロスターゲティングを有効化。出力アセンブリ名は `Parami`、製品名とタイトルは「ぱら見」。バージョンは通常ビルドで `1.0.0`、リリースビルドではタグから設定する。 |
+| `MainWindow.xaml` | MainWindow の UI。画像領域、上部自動表示バー、下部ステータスとバージョン表示、操作イベントを定義。 |
 | `MainWindow.xaml.cs` | UI イベント、画像一覧、並列デコード、キャッシュ、ズーム・パン、全画面処理。 |
 | `scripts/launch.bat` | WSL 上の発行物を `%LOCALAPPDATA%\Parami` にコピーして起動する開発用スクリプト。Release ZIP には含めない。 |
 

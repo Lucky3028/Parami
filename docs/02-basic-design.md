@@ -22,7 +22,7 @@ MainWindow (WPF)
 | コンポーネント | 責務 |
 |---|---|
 | App | WPF アプリの起動と MainWindow の生成 |
-| MainWindow.xaml | 操作バー、画像領域、ファイル番号、先読み状況の配置 |
+| MainWindow.xaml | 操作バー、画像領域、ファイル番号、先読み状況、アプリバージョンの配置 |
 | MainWindow.xaml.cs | フォルダー読込、ファイル順序、先読み、キャッシュ、入力処理、全画面制御 |
 | BitmapImage / WIC | 画像ファイルを読み込み、指定幅へデコード |
 | OpenFolderDialog | Windows 標準のフォルダー選択 UI |

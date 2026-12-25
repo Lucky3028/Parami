@@ -87,12 +87,17 @@
         <Grid.ColumnDefinitions>
           <ColumnDefinition Width="*" />
           <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="Auto" />
         </Grid.ColumnDefinitions>
         <TextBlock x:Name="StatusText"
                    Text="ホイールで画像を切り替え / Ctrl + ホイールでズーム"
                    TextTrimming="CharacterEllipsis" />
         <TextBlock x:Name="CacheStatusText"
                    Grid.Column="1"
+                   Margin="16,0,0,0"
+                   Foreground="#AEB4C0" />
+        <TextBlock x:Name="VersionText"
+                   Grid.Column="2"
                    Margin="16,0,0,0"
                    Foreground="#AEB4C0" />
       </Grid>

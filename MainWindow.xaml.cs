@@ -50,6 +50,8 @@ public partial class MainWindow : Window
     public MainWindow()
     {
         InitializeComponent();
+        var version = typeof(MainWindow).Assembly.GetName().Version;
+        VersionText.Text = version is null ? "" : $"v{version.ToString(3)}";
         _imageTransform.Children.Add(_imageScale);
         _imageTransform.Children.Add(_imageTranslation);
         CurrentImage.RenderTransform = _imageTransform;
