@@ -3,6 +3,7 @@
     <OutputType>WinExe</OutputType>
     <TargetFramework>net10.0-windows</TargetFramework>
     <AssemblyName>Parami</AssemblyName>
+    <Version>1.0.0</Version>
     <Title>ぱら見</Title>
     <Product>ぱら見</Product>
     <UseWPF>true</UseWPF>
