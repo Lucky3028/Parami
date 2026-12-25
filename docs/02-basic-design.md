@@ -26,8 +26,7 @@ MainWindow (WPF)
 | MainWindow.xaml.cs | フォルダー読込、ファイル順序、先読み、キャッシュ、入力処理、全画面制御 |
 | BitmapImage / WIC | 画像ファイルを読み込み、指定幅へデコード |
 | OpenFolderDialog | Windows 標準のフォルダー選択 UI |
-| scripts/build.bat | Windows x64 向け self-contained 単体 EXE の発行 |
-| scripts/launch.bat | 発行時に publish フォルダーへコピーする起動スクリプト |
+| scripts/launch.bat | `%LOCALAPPDATA%\Parami` に EXE をコピーして起動する。リリース ZIP に同梱する。 |
 
 ## 3. 主要処理
 
@@ -71,7 +70,6 @@ MainWindow (WPF)
 ```text
 Parami/
   scripts/
-    build.bat
     launch.bat
   Parami.csproj
   bin/Release/net10.0-windows/win-x64/publish/

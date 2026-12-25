@@ -11,8 +11,9 @@ Windows x64 向けのフォルダー画像ビューアです。フォルダー�
 
 `Parami` フォルダーを Windows 側へコピーしたあと、そのフォルダーでターミナルを開いて実行します。
 
-```bat
-scripts\build.bat
+```powershell
+dotnet publish .\Parami.csproj --configuration Release --runtime win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true
+Copy-Item .\scripts\launch.bat .\bin\Release\net10.0-windows\win-x64\publish\launch.bat
 ```
 
 発行物は次の場所に作成されます。
@@ -65,3 +66,12 @@ JPEG、PNG、BMP、GIF、TIFF、WDP、JXR を対象にします。フォルダ�
 - [要件定義](docs/01-requirements.md)
 - [基本設計](docs/02-basic-design.md)
 - [詳細設計](docs/03-detailed-design.md)
+
+## CI/CD
+
+GitHub Actions の CI は `main` への push と `main` 向け pull request で format/style 検査、Release ビルド、workflow のセキュリティ lint、Gitleaks による履歴を含む secret 検査を実行します。CD は `v` で始まるタグの push で CI を呼び出し、成功後に Windows x64 の発行物と `launch.bat` を含む ZIP を GitHub Release に公開して、SLSA build provenance を付与します。Release は immutable に設定済みで、公開後はタグや asset を変更・削除できません。
+
+```sh
+gh attestation verify Parami-v1.2.3-win-x64.zip --repo Lucky3028/Parami
+gh release verify v1.2.3 --repo Lucky3028/Parami
+```
