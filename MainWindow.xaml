@@ -1,0 +1,101 @@
+<Window x:Class="Parami.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="ぱら見"
+        Width="1280"
+        Height="820"
+        MinWidth="720"
+        MinHeight="480"
+        WindowStartupLocation="CenterScreen"
+        Background="#111318"
+        Foreground="#F2F2F2"
+        PreviewKeyDown="Window_PreviewKeyDown"
+        PreviewMouseWheel="Window_PreviewMouseWheel">
+  <Window.Resources>
+    <Style TargetType="Button">
+      <Setter Property="Margin" Value="3,0" />
+      <Setter Property="Padding" Value="12,7" />
+      <Setter Property="MinWidth" Value="86" />
+    </Style>
+  </Window.Resources>
+
+  <Grid Background="#111318" ClipToBounds="True" MouseMove="Window_MouseMove">
+    <Image x:Name="CurrentImage"
+           Margin="16"
+           Stretch="Uniform"
+           RenderOptions.BitmapScalingMode="HighQuality"
+           MouseLeftButtonDown="CurrentImage_MouseLeftButtonDown"
+           MouseLeftButtonUp="CurrentImage_MouseLeftButtonUp"
+           MouseMove="CurrentImage_MouseMove" />
+
+    <StackPanel x:Name="EmptyState"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                IsHitTestVisible="False">
+      <TextBlock x:Name="EmptyMessage"
+                 FontSize="22"
+                 Text="画像フォルダーを開いてください"
+                 TextAlignment="Center" />
+      <TextBlock x:Name="EmptyDetail"
+                 Margin="0,8,0,0"
+                 Foreground="#AEB4C0"
+                 Text="上端にカーソルを移動してフォルダーを開く"
+                 TextAlignment="Center" />
+    </StackPanel>
+
+    <Border x:Name="TopBar"
+            Panel.ZIndex="1"
+            VerticalAlignment="Top"
+            Background="#E620232A"
+            Padding="10"
+            Visibility="Collapsed">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="Auto" />
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+
+        <StackPanel Orientation="Horizontal">
+          <Button x:Name="OpenFolderButton" Content="フォルダーを開く" Click="OpenFolder_Click" />
+          <Button x:Name="FirstButton" Content="|← 最初" Click="First_Click" IsEnabled="False" />
+          <Button x:Name="PreviousButton" Content="← 前へ" Click="Previous_Click" IsEnabled="False" />
+          <Button x:Name="NextButton" Content="次へ →" Click="Next_Click" IsEnabled="False" />
+          <Button x:Name="LastButton" Content="最後 →|" Click="Last_Click" IsEnabled="False" />
+          <Button x:Name="FullScreenButton" Content="全画面 (F11)" Click="FullScreen_Click" />
+        </StackPanel>
+
+        <TextBlock x:Name="FolderText"
+                   Grid.Column="1"
+                   Margin="16,0"
+                   VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="CounterText"
+                   Grid.Column="2"
+                   Margin="12,0,4,0"
+                   VerticalAlignment="Center"
+                   FontWeight="SemiBold"
+                   Text="0 / 0" />
+      </Grid>
+    </Border>
+
+    <Border Panel.ZIndex="1"
+            VerticalAlignment="Bottom"
+            Background="#E620232A"
+            Padding="12,8">
+      <Grid>
+        <Grid.ColumnDefinitions>
+          <ColumnDefinition Width="*" />
+          <ColumnDefinition Width="Auto" />
+        </Grid.ColumnDefinitions>
+        <TextBlock x:Name="StatusText"
+                   Text="ホイールで画像を切り替え / Ctrl + ホイールでズーム"
+                   TextTrimming="CharacterEllipsis" />
+        <TextBlock x:Name="CacheStatusText"
+                   Grid.Column="1"
+                   Margin="16,0,0,0"
+                   Foreground="#AEB4C0" />
+      </Grid>
+    </Border>
+  </Grid>
+</Window>
